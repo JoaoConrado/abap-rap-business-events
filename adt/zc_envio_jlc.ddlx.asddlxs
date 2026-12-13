@@ -1,0 +1,53 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo.typeName: 'Envio de integração'
+@UI.headerInfo.typeNamePlural: 'Envios de integração'
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'NotaNum'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'Destino'
+annotate entity ZC_ENVIO_JLC with
+{
+  @UI.facet: [{ id: 'Geral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Geral', position: 10 },
+              { id: 'Integracao', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, label: 'Integração', position: 20, targetQualifier: 'Integracao' },
+              { id: 'Retornos', purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'Retornos recebidos', position: 30, targetElement: '_Retorno' }]
+  @UI.hidden: true
+  EnvioUuid;
+
+  @UI.fieldGroup: [{ qualifier: 'Integracao', position: 10, label: 'Correlation ID' }]
+  @UI.lineItem: [{ position: 60, importance: #LOW, label: 'Correlation ID' }]
+  CorrelationId;
+
+  @UI.lineItem: [{ position: 10, importance: #HIGH, label: 'Nota' },
+                 { type: #FOR_ACTION, dataAction: 'reenviar', label: 'Reenviar' }]
+  @UI.identification: [{ position: 10, label: 'Nota' },
+                       { type: #FOR_ACTION, dataAction: 'reenviar', label: 'Reenviar' }]
+  @UI.selectionField: [{ position: 10 }]
+  NotaNum;
+
+  @UI.lineItem: [{ position: 20, importance: #HIGH, label: 'Destino' }]
+  @UI.identification: [{ position: 20, label: 'Destino' }]
+  @UI.selectionField: [{ position: 20 }]
+  Destino;
+
+  @UI.identification: [{ position: 30, label: 'Resumo' }]
+  Resumo;
+
+  @UI.lineItem: [{ position: 30, importance: #HIGH, label: 'Status' }]
+  @UI.fieldGroup: [{ qualifier: 'Integracao', position: 20, label: 'Status' }]
+  @UI.selectionField: [{ position: 30 }]
+  StatusInteg;
+
+  @UI.hidden: true
+  StatusTexto;
+
+  @UI.lineItem: [{ position: 40, importance: #MEDIUM, label: 'Tentativas' }]
+  @UI.fieldGroup: [{ qualifier: 'Integracao', position: 30, label: 'Tentativas' }]
+  Tentativas;
+
+  @UI.lineItem: [{ position: 50, importance: #MEDIUM, label: 'Mensagem de retorno' }]
+  @UI.fieldGroup: [{ qualifier: 'Integracao', position: 40, label: 'Mensagem de retorno' }]
+  MensagemRetorno;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

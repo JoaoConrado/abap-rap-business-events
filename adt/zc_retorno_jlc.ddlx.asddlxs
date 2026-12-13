@@ -1,0 +1,33 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo.typeName: 'Retorno'
+@UI.headerInfo.typeNamePlural: 'Retornos'
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'MensagemId'
+annotate entity ZC_RETORNO_JLC with
+{
+  @UI.facet: [{ id: 'Geral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Retorno', position: 10 }]
+  @UI.hidden: true
+  RetornoUuid;
+
+  @UI.hidden: true
+  EnvioUuid;
+
+  @UI.lineItem: [{ position: 10, importance: #HIGH, label: 'Id da mensagem' }]
+  @UI.identification: [{ position: 10, label: 'Id da mensagem' }]
+  MensagemId;
+
+  @UI.lineItem: [{ position: 20, importance: #HIGH, label: 'Sucesso' }]
+  @UI.identification: [{ position: 20, label: 'Sucesso' }]
+  Sucesso;
+
+  @UI.lineItem: [{ position: 30, importance: #HIGH, label: 'Mensagem' }]
+  @UI.identification: [{ position: 30, label: 'Mensagem' }]
+  Mensagem;
+
+  @UI.lineItem: [{ position: 40, importance: #MEDIUM, label: 'Recebido em' }]
+  @UI.identification: [{ position: 40, label: 'Recebido em' }]
+  RecebidoEm;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}
