@@ -1,0 +1,75 @@
+managed with additional save implementation in class zbp_i_envio_jlc unique;
+strict ( 2 );
+
+define behavior for ZI_ENVIO_JLC alias Envio
+persistent table ztenvio_jlc
+lock master
+authorization master ( global )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) EnvioUuid;
+  field ( readonly ) CorrelationId, StatusInteg, MensagemRetorno, Tentativas,
+                     CreatedBy, CreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  field ( mandatory ) NotaNum, Destino;
+
+  // Notificação enxuta: quem consome busca o resto pela API, se precisar.
+  // Disparado na lsc_ (save_modified), nunca no handler.
+  event EnvioSolicitado parameter ZDT_ENVIO_EVT_JLC;
+
+  determination inicializar on modify { create; }
+
+  validation validarDestino on save { create; field Destino; }
+
+  action ( features : instance ) reenviar result [1] $self;
+
+  // Callback chamado pelo consumidor (ex.: iFlow do CPI) via Web API.
+  action ( features : instance ) registrarRetorno parameter ZDT_RETORNO_JLC result [1] $self;
+
+  // Retorno só nasce pela action (internal): o consumidor não cria filho direto.
+  association _Retorno { internal create; }
+
+  mapping for ztenvio_jlc
+  {
+    EnvioUuid          = envio_uuid;
+    CorrelationId      = correlation_id;
+    NotaNum            = nota_num;
+    Destino            = destino;
+    Resumo             = resumo;
+    StatusInteg        = status_integ;
+    MensagemRetorno    = mensagem_retorno;
+    Tentativas         = tentativas;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt      = last_changed_at;
+  }
+}
+
+define behavior for ZI_RETORNO_JLC alias Retorno
+persistent table ztretorno_jlc
+lock dependent by _Envio
+authorization dependent by _Envio
+etag master LocalLastChangedAt
+{
+  // Sem update/delete: histórico de retornos é imutável.
+  field ( numbering : managed, readonly ) RetornoUuid;
+  field ( readonly ) EnvioUuid, RecebidoEm, LocalLastChangedAt;
+
+  association _Envio { }
+
+  mapping for ztretorno_jlc
+  {
+    RetornoUuid        = retorno_uuid;
+    EnvioUuid          = envio_uuid;
+    MensagemId         = mensagem_id;
+    Sucesso            = sucesso;
+    Mensagem           = mensagem;
+    RecebidoEm         = recebido_em;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

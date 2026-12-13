@@ -1,0 +1,21 @@
+projection;
+
+define behavior for ZC_ENVIO_JLC alias Envio
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action reenviar;
+  use action registrarRetorno;
+
+  // Só navegação: a criação de retorno é interna (via registrarRetorno).
+  use association _Retorno;
+}
+
+define behavior for ZC_RETORNO_JLC alias Retorno
+use etag
+{
+  use association _Envio;
+}
