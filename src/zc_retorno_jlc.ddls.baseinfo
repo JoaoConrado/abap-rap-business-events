@@ -1,0 +1,1 @@
+{ "BASEINFO": { "FROM": ["ZI_RETORNO_JLC"], "ASSOCIATED": ["ZC_ENVIO_JLC"] } }
