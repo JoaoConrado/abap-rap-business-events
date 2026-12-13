@@ -187,4 +187,4 @@ Nada disto foi ativado. O que não foi verificado:
 - Communication scenario, inbound service do Web API e `SAP_COM_0092` na trial (acima).
 - Event Monitor (app de monitoramento de eventos do ABAP Environment) na trial.
 - Idioma original `P` e `ABAP_LANGU_VERSION` dos XMLs de BDEF: mesmas observações do
-  rap-01 (trocar para `E` / `5` se o pull recusar).
+  abap-rap-managed-draft (trocar para `E` / `5` se o pull recusar).
