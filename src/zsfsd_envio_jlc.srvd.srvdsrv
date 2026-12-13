@@ -1,0 +1,6 @@
+@EndUserText.label: 'Servico - envio de integracao'
+define service ZSFSD_ENVIO_JLC {
+  expose ZC_ENVIO_JLC       as Envio;
+  expose ZC_RETORNO_JLC     as Retorno;
+  expose ZI_STATUSINTVH_JLC as StatusIntegVH;
+}
