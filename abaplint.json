@@ -1,0 +1,158 @@
+{
+  "global": {
+    "files": "/src/**/*.*",
+    "exclude": [],
+    "noIssues": [],
+    "skipGeneratedBOPFInterfaces": false,
+    "skipGeneratedFunctionGroups": false,
+    "skipGeneratedGatewayClasses": false,
+    "skipGeneratedPersistentClasses": false,
+    "skipGeneratedProxyClasses": false,
+    "skipGeneratedProxyInterfaces": false,
+    "skipDependencyProcedures": true,
+    "skipDependencyTestclasses": true,
+    "useApackDependencies": false,
+    "skipIncludesWithoutMain": false,
+    "errorOnDuplicateFilenames": false
+  },
+  "dependencies": [
+    {
+      "url": "https://github.com/abaplint/deps",
+      "folder": "/deps",
+      "files": "/src/**/*.*"
+    }
+  ],
+  "syntax": {
+    "version": "Cloud",
+    "errorNamespace": "^(Z|Y|LCL_|LHC_|LSC_|LTC_|TY_|LIF_)",
+    "globalConstants": [],
+    "ambigiousVoids": [],
+    "globalMacros": []
+  },
+  "rules": {
+    "allowed_object_types": {
+      "exclude": [],
+      "severity": "Error",
+      "allowed": [],
+      "allowedNames": {}
+    },
+    "ambiguous_statement": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "begin_end_names": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "cds_legacy_view": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "cds_parser_error": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "check_ddic": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "check_include": {
+      "exclude": [],
+      "severity": "Error",
+      "allowUnused": false
+    },
+    "check_syntax": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "cloud_types": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "db_operation_in_loop": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "exit_or_check": {
+      "exclude": [],
+      "severity": "Error",
+      "allowExit": false,
+      "allowCheck": false
+    },
+    "identical_conditions": {
+      "exclude": [],
+      "severity": "Error",
+      "selfComparison": true
+    },
+    "implement_methods": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "method_implemented_twice": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "parser_error": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "select_add_order_by": {
+      "exclude": [],
+      "severity": "Error",
+      "skipForAllEntries": false
+    },
+    "sicf_consistency": {
+      "exclude": [],
+      "severity": "Error",
+      "skipNames": []
+    },
+    "sql_escape_host_variables": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "superclass_final": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "tabl_enhancement_category": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "unknown_types": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "unreachable_code": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "unsecure_fae": {
+      "exclude": [],
+      "severity": "Error"
+    },
+    "unused_types": {
+      "exclude": [],
+      "severity": "Error",
+      "skipNames": []
+    },
+    "unused_variables": {
+      "exclude": [],
+      "severity": "Error",
+      "skipNames": [
+        "requested_authorizations",
+        "requested_features",
+        "failed",
+        "reported",
+        "mapped"
+      ],
+      "skipAbstract": false
+    },
+    "xml_consistency": {
+      "exclude": [],
+      "severity": "Error",
+      "textAndTranslationLengthSeverity": "Error",
+      "dataElementSeverity": "Error",
+      "transparentTableSeverity": "Error"
+    }
+  }
+}

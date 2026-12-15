@@ -1,5 +1,7 @@
 # Event-driven
 
+[![abaplint](https://github.com/JoaoConrado/abap-rap-business-events/actions/workflows/abaplint.yml/badge.svg)](https://github.com/JoaoConrado/abap-rap-business-events/actions/workflows/abaplint.yml)
+
 Registro de envios de integração que publica um business event a cada envio e recebe o
 resultado do consumidor por um callback. Quarto projeto da trilha.
 
