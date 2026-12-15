@@ -65,6 +65,13 @@ inicialização, retorno com sucesso, mesmo `MensagemId` em duas LUWs e no mesmo
 mesmo envio na mesma chamada. O disparo do evento e a entrega ao broker não dá para cobrir em
 teste unitário.
 
+## Consumidor em CAP
+
+O outro lado da coreografia está em
+[sap-cap-event-consumer](https://github.com/JoaoConrado/sap-cap-event-consumer): uma extensão
+side-by-side em CAP que assina o EnvioSolicitado, guarda cada evento num inbox idempotente e
+chama o registrarRetorno de volta com um MensagemId estável por resultado.
+
 ## Com Event Mesh e iFlow
 
 Sem broker na trial (ainda vou confirmar), o evento é disparado e descartado, e o callback é
