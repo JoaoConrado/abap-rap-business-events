@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZENVIO_JLC</ARBGB>
+    <MASTERLANG>P</MASTERLANG>
+    <STEXT>Mensagens - envio de integracao</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>P</SPRSL>
+     <ARBGB>ZENVIO_JLC</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Falha ao gerar o CorrelationId do envio</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>P</SPRSL>
+     <ARBGB>ZENVIO_JLC</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Destino deve ser um nome lógico sem espaços</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>P</SPRSL>
+     <ARBGB>ZENVIO_JLC</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Só é possível reenviar envio com falha</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>P</SPRSL>
+     <ARBGB>ZENVIO_JLC</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>MensagemId é obrigatório no retorno</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>P</SPRSL>
+     <ARBGB>ZENVIO_JLC</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Retorno &amp;1 já processado</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>P</SPRSL>
+     <ARBGB>ZENVIO_JLC</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Limite de &amp;1 tentativas atingido; crie um novo envio</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>P</SPRSL>
+     <ARBGB>ZENVIO_JLC</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>Envio sem CorrelationId não pode ser gravado</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>P</SPRSL>
+     <ARBGB>ZENVIO_JLC</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>Tentativa &amp;1 inválida; o envio está na tentativa &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>P</SPRSL>
+     <ARBGB>ZENVIO_JLC</ARBGB>
+     <MSGNR>009</MSGNR>
+     <TEXT>Retorno &amp;1 é da tentativa &amp;2 (antiga); status mantido</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>P</SPRSL>
+     <ARBGB>ZENVIO_JLC</ARBGB>
+     <MSGNR>010</MSGNR>
+     <TEXT>Envio já processado; retorno &amp;1 gravado só como histórico</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

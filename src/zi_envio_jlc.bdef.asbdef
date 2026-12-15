@@ -1,4 +1,6 @@
-managed with additional save implementation in class zbp_i_envio_jlc unique;
+// "with full data": a save_modified recebe a instância inteira no update,
+// não só os campos alterados. Assim o payload do evento sai sem READ no save.
+managed with additional save with full data implementation in class zbp_i_envio_jlc unique;
 strict ( 2 );
 
 define behavior for ZI_ENVIO_JLC alias Envio
@@ -23,10 +25,14 @@ etag master LocalLastChangedAt
   determination inicializar on modify { create; }
 
   validation validarDestino on save { create; field Destino; }
+  // Rede de segurança: se a geração do UUID falhar na determination,
+  // o envio não grava sem CorrelationId (o consumidor depende dele).
+  validation validarCorrelationId on save { create; }
 
   action ( features : instance ) reenviar result [1] $self;
 
   // Callback chamado pelo consumidor (ex.: iFlow do CPI) via Web API.
+  // O parâmetro traz a Tentativa a que o retorno se refere (veio no evento).
   action ( features : instance ) registrarRetorno parameter ZDT_RETORNO_JLC result [1] $self;
 
   // Retorno só nasce pela action (internal): o consumidor não cria filho direto.
@@ -69,6 +75,7 @@ etag master LocalLastChangedAt
     MensagemId         = mensagem_id;
     Sucesso            = sucesso;
     Mensagem           = mensagem;
+    Tentativa          = tentativa;
     RecebidoEm         = recebido_em;
     LocalLastChangedAt = local_last_changed_at;
   }

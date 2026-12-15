@@ -24,6 +24,10 @@ annotate entity ZC_RETORNO_JLC with
   @UI.identification: [{ position: 30, label: 'Mensagem' }]
   Mensagem;
 
+  @UI.lineItem: [{ position: 35, importance: #MEDIUM, label: 'Tentativa' }]
+  @UI.identification: [{ position: 35, label: 'Tentativa' }]
+  Tentativa;
+
   @UI.lineItem: [{ position: 40, importance: #MEDIUM, label: 'Recebido em' }]
   @UI.identification: [{ position: 40, label: 'Recebido em' }]
   RecebidoEm;
