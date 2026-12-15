@@ -1,4 +1,5 @@
 projection;
+strict ( 2 );
 
 define behavior for ZC_ENVIO_JLC alias Envio
 use etag
