@@ -1,0 +1,6 @@
+@EndUserText.label: 'Acesso - envio de integracao (projecao)'
+@MappingRole: true
+define role ZC_ENVIO_JLC {
+  grant select on ZC_ENVIO_JLC
+    where inheriting conditions from entity ZI_ENVIO_JLC;
+}

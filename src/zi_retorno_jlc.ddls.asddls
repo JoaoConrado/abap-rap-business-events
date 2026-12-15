@@ -1,4 +1,4 @@
-@AccessControl.authorizationCheck: #NOT_REQUIRED
+@AccessControl.authorizationCheck: #CHECK
 @EndUserText.label: 'Retorno do consumidor - interface'
 @Metadata.allowExtensions: true
 define view entity ZI_RETORNO_JLC
@@ -10,6 +10,7 @@ define view entity ZI_RETORNO_JLC
       mensagem_id           as MensagemId,
       sucesso               as Sucesso,
       mensagem              as Mensagem,
+      tentativa             as Tentativa,
       @Semantics.systemDateTime.createdAt: true
       recebido_em           as RecebidoEm,
       @Semantics.systemDateTime.localInstanceLastChangedAt: true

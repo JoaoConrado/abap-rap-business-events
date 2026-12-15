@@ -1,0 +1,8 @@
+@EndUserText.label: 'Acesso - retorno do consumidor'
+@MappingRole: true
+define role ZI_RETORNO_JLC {
+  // Retorno não tem dono próprio: herda a regra do envio pela associação.
+  grant select on ZI_RETORNO_JLC
+    where _Envio.CreatedBy = aspect user
+       or ( ) = aspect pfcg_auth( ZENVIO_JLC, ACTVT = '03' );
+}

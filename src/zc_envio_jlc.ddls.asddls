@@ -1,4 +1,4 @@
-@AccessControl.authorizationCheck: #NOT_REQUIRED
+@AccessControl.authorizationCheck: #CHECK
 @EndUserText.label: 'Envio de integracao - projecao'
 @Metadata.allowExtensions: true
 @Search.searchable: true

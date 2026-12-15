@@ -1,4 +1,4 @@
-@AccessControl.authorizationCheck: #NOT_REQUIRED
+@AccessControl.authorizationCheck: #CHECK
 @EndUserText.label: 'Envio de integracao - interface'
 @Metadata.allowExtensions: true
 define root view entity ZI_ENVIO_JLC

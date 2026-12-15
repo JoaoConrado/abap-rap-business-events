@@ -1,0 +1,10 @@
+@EndUserText.label: 'Acesso - envio de integracao'
+@MappingRole: true
+define role ZI_ENVIO_JLC {
+  // Usuário de negócio vê os envios que criou. O usuário técnico do
+  // consumidor (Web API) não criou nada: entra pelo objeto de autorização
+  // ZENVIO_JLC, concedido via communication scenario (ver MANUAL.md).
+  grant select on ZI_ENVIO_JLC
+    where CreatedBy = aspect user
+       or ( ) = aspect pfcg_auth( ZENVIO_JLC, ACTVT = '03' );
+}

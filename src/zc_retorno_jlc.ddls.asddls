@@ -1,4 +1,4 @@
-@AccessControl.authorizationCheck: #NOT_REQUIRED
+@AccessControl.authorizationCheck: #CHECK
 @EndUserText.label: 'Retorno do consumidor - projecao'
 @Metadata.allowExtensions: true
 define view entity ZC_RETORNO_JLC
@@ -9,6 +9,7 @@ define view entity ZC_RETORNO_JLC
       MensagemId,
       Sucesso,
       Mensagem,
+      Tentativa,
       RecebidoEm,
       LocalLastChangedAt,
 

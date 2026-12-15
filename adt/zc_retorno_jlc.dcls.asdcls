@@ -1,0 +1,6 @@
+@EndUserText.label: 'Acesso - retorno (projecao)'
+@MappingRole: true
+define role ZC_RETORNO_JLC {
+  grant select on ZC_RETORNO_JLC
+    where inheriting conditions from entity ZI_RETORNO_JLC;
+}
