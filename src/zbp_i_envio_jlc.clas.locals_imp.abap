@@ -223,6 +223,7 @@ CLASS lhc_envio IMPLEMENTATION.
       SELECT FROM ztretorno_jlc
         FIELDS mensagem_id
         WHERE mensagem_id IN @lt_rng_msgid
+        ORDER BY mensagem_id
         INTO TABLE @DATA(lt_ret_banco).
     ENDIF.
 
