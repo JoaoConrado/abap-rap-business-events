@@ -13,4 +13,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npx --yes @abaplint/cli@2 abaplint.json
+      - run: npx --yes @abaplint/cli@2.120.146 abaplint.json
